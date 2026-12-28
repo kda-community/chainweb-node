@@ -592,8 +592,9 @@ library chainweb-test-utils
         , wai >= 3.2
         , wai-middleware-validation
         , pretty-show
-        , warp >= 3.3.5
-        , warp-tls >= 3.2.9
+        -- TODO The upper bound must be lifted once the breaking changes are handled properly
+        , warp >= 3.3.5 && < 3.4.20
+        , warp-tls >= 3.2.9 && < 3.4.20
         , yaml >= 0.11
         , yet-another-logger >= 0.4.1
 
