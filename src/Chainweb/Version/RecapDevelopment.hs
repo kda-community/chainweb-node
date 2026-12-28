@@ -10,10 +10,12 @@ module Chainweb.Version.RecapDevelopment(recapDevnet, data RecapDevelopment) whe
 
 import qualified Data.HashMap.Strict as HM
 import qualified Data.Set as Set
+import Control.Lens
 
 import Chainweb.BlockCreationTime
 import Chainweb.BlockHeight
 import Chainweb.ChainId
+import Chainweb.Pact5.InitialGasModel
 import Chainweb.Difficulty
 import Chainweb.Graph
 import Chainweb.Time
@@ -81,6 +83,7 @@ recapDevnet = ChainwebVersion
         Chainweb231Pact -> AllChains $ ForkAtBlockHeight $ BlockHeight 690
         MigratePlatformShare -> AllChains $ ForkAtBlockHeight $ BlockHeight 700
         Chainweb31 -> AllChains $ ForkAtBlockHeight $ BlockHeight 710
+        Chainweb32 -> AllChains $ ForkAtGenesis
 
     , _versionUpgrades = foldr (chainZip HM.union) (AllChains mempty)
         [ indexByForkHeights recapDevnet
@@ -114,6 +117,11 @@ recapDevnet = ChainwebVersion
         }
 
     , _versionMaxBlockGasLimit = Bottom (minBound, Just 180_000)
+    , _versionInitialGasModel = AllChains $
+        (ForkNever, post32GasModel) `Above`
+        (succByHeight $ recapDevnet ^?! versionForks . at Chainweb231Pact . _Just . atChain (unsafeChainId 0), post31GasModel) `Above`
+        Bottom (minBound, pre31GasModel)
+
     , _versionSpvProofRootValidWindow = Bottom (minBound, Nothing)
     , _versionCheats = VersionCheats
         { _disablePow = False

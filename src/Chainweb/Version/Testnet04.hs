@@ -6,7 +6,9 @@
 {-# language ViewPatterns #-}
 {-# LANGUAGE ExplicitNamespaces #-}
 
-module Chainweb.Version.Testnet04(testnet04, data Testnet04) where
+-- Note: Testnet04 is deprecated
+
+module Chainweb.Version.Testnet04(testnet04, pattern Testnet04) where
 
 import Control.Lens
 import qualified Data.HashMap.Strict as HM
@@ -17,6 +19,7 @@ import Chainweb.BlockHeight
 import Chainweb.ChainId
 import Chainweb.Difficulty
 import Chainweb.Graph
+import Chainweb.Pact5.InitialGasModel
 import Chainweb.Time
 import Chainweb.Utils
 import Chainweb.Utils.Rule
@@ -136,8 +139,9 @@ testnet04 = ChainwebVersion
         Chainweb230Pact -> AllChains $ ForkAtBlockHeight $ BlockHeight 5_542_190 -- 2025-07-23 12:00:00+00:00
         Chainweb231Pact -> AllChains $ ForkAtBlockHeight $ BlockHeight 5_783_985 -- 2025-10-15 12:00:00+00:00
         Chainweb31 -> AllChains ForkNever
+        Chainweb32 -> AllChains ForkNever
         MigratePlatformShare -> AllChains ForkNever
-
+        
     , _versionGraphs =
         (to20ChainsTestnet, twentyChainGraph) `Above`
         Bottom (minBound, petersenChainGraph)
@@ -147,6 +151,10 @@ testnet04 = ChainwebVersion
     , _versionMaxBlockGasLimit =
         (succByHeight $ testnet04 ^?! versionForks . at Chainweb216Pact . _Just . atChain (unsafeChainId 0) , Just 180_000) `Above`
         Bottom (minBound, Nothing)
+    , _versionInitialGasModel = AllChains $
+        (ForkNever, post32GasModel) `Above`
+        (succByHeight $ testnet04 ^?! versionForks . at Chainweb231Pact . _Just . atChain (unsafeChainId 0), post31GasModel) `Above`
+        Bottom (minBound, pre31GasModel)
     , _versionSpvProofRootValidWindow =
         (succByHeight $ testnet04 ^?! versionForks . at Chainweb231Pact . _Just . atChain (unsafeChainId 0) , Just 20_000) `Above`
         Bottom (minBound, Nothing)

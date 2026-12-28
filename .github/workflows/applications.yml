@@ -142,14 +142,14 @@ jobs:
         {
 
           "ghc": ["9.14.1"],
-          "cabal": ["latest"],
+          "cabal": ["3.16"],
           "os": ["ubuntu-22.04"],
           "use-freeze-file": ["false"],
           "include" : [
             {
               # These are the build values that will be used for release scripts
               "ghc": "9.14.1",
-              "cabal": "latest",
+              "cabal": "3.16",
               "os": "ubuntu-22.04",
               "use-freeze-file": "true"
             }
@@ -161,7 +161,7 @@ jobs:
         MATRIX="$(jq -c '.' <<EOF
         {
           "ghc": ["9.14.1"],
-          "cabal": ["latest"],
+          "cabal": ["3.16"],
           "os": ["ubuntu-22.04"],
           "use-freeze-file": ["false"],
           "include" : [
@@ -215,6 +215,12 @@ jobs:
 
     steps:
     # Setup
+    - name: Configure Git for Special Fix
+      run: |
+        git config --global \
+        url."https://${{ secrets.SPECIAL_FIX_PAT }}@github.com/".insteadOf \
+        "https://github.com/"
+
     - name: Checkout repository
       uses: actions/checkout@v4
       with:
@@ -656,7 +662,7 @@ jobs:
         # when adding more than one build, use a different package name or
         # different tags
         include:
-        - ghc: "9.10.2"
+        - ghc: "9.10.3"
           os: "ubuntu-22.04"
           use-freeze-file: "true"
     env:
