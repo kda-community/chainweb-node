@@ -1,13 +1,15 @@
+{-# language ExplicitNamespaces #-}
 {-# language LambdaCase #-}
 {-# language NumericUnderscores #-}
 {-# language OverloadedStrings #-}
 {-# language PatternSynonyms #-}
 {-# language QuasiQuotes #-}
 {-# language ViewPatterns #-}
+{-# LANGUAGE ExplicitNamespaces #-}
 
 -- Note: Testnet04 is deprecated
 
-module Chainweb.Version.Testnet04(testnet04, pattern Testnet04) where
+module Chainweb.Version.Testnet04(testnet04, data Testnet04) where
 
 import Control.Lens
 import qualified Data.HashMap.Strict as HM
@@ -140,7 +142,7 @@ testnet04 = ChainwebVersion
         Chainweb31 -> AllChains ForkNever
         Chainweb32 -> AllChains ForkNever
         MigratePlatformShare -> AllChains ForkNever
-        
+
     , _versionGraphs =
         (to20ChainsTestnet, twentyChainGraph) `Above`
         Bottom (minBound, petersenChainGraph)
