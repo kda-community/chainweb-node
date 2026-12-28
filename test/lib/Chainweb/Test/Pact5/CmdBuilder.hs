@@ -1,6 +1,7 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE DerivingStrategies #-}
+{-# LANGUAGE ExplicitNamespaces #-}
 {-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE GADTs #-}
 {-# LANGUAGE ImportQualifiedPost #-}
@@ -45,7 +46,7 @@ import Pact.Core.Command.Crypto
 import Pact.Core.Command.Util
 import qualified Data.Text as T
 import Pact.Core.Names (Field(..))
-import Pact.Core.PactValue (pattern PString)
+import Pact.Core.PactValue (data PString)
 import qualified Data.Set as Set
 import Chainweb.Pact.RestAPI.Server (validatePact5Command)
 import Pact.Core.Command.Client (ApiKeyPair (..), mkCommandWithDynKeys, PactValue(..))
