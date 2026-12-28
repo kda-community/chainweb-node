@@ -147,6 +147,7 @@ import Chainweb.Utils hiding (Codec, check)
 import Chainweb.Utils.Serialization
 import Chainweb.Version
 import Chainweb.Version.Utils
+import Chainweb.Version.Mainnet (mainnet)
 import Chainweb.WebBlockHeaderDB
 import Chainweb.WebPactExecutionService
 
@@ -465,7 +466,22 @@ startCutDb config logfun headerStore payloadStore cutHashesStore = mask_ $ do
     readInitialCut = do
         unsafeMkCut v <$> do
             hm <- readHighestCutHeaders' v logg wbhdb cutHashesStore
-            case _cutDbParamsInitialHeightLimit config of
+            initialHeightLimit <- case _cutDbParamsInitialHeightLimit config of
+                Nothing -> do
+                    if _versionCode v == _versionCode mainnet
+                    then do
+                        hackBlock <- RankedBlockHash 7527708 <$> decodeStrictOrThrow' "\"4gT5tEEpeQ7ck2Lmx3_QohdG_BqSvklcULlD024kRow\""
+                        chain2Db <- getWebBlockHeaderDb wbhdb (unsafeChainId 1)
+                        let chain2Block = hm ^?! ix (unsafeChainId 1)
+                        hackedFork <- ancestorOfEntry chain2Db (_rankedBlockHashHash hackBlock) chain2Block
+
+                        if hackedFork then return $ Just (7527707 - 1)
+                        else return Nothing
+                    else return Nothing
+
+                Just configuredHeightLimit -> return (Just configuredHeightLimit)
+
+            case initialHeightLimit of
                 Just h -> do
                     limitedCutHeaders <- limitCutHeaders wbhdb h hm
                     let limitedCut = unsafeMkCut v limitedCutHeaders
