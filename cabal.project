@@ -100,7 +100,7 @@ source-repository-package
 source-repository-package
     type: git
     location: https://github.com/kda-community/pact-5.git
-    tag: 8552276e43125d151f471165a2ff6c23a4c9c1f8
+    tag: 3a920340ca8156d57b6aab722e66252b8d50d4da
 
 source-repository-package
     type: git
