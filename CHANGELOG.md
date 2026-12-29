@@ -1,3 +1,10 @@
+## 3.3.0 (2026-29-12)
+
+Thos release is a mandatory and emergency upgrade that fixes the issues with Pact 5.4.1
+- Upgrade to Pact 5.4.2
+- Upgrade GHC to 9.14
+- Do an automatic rewind at startup when the node is on an orphaned branch
+
 ## 3.2.1 (2026-08-10)
 
 This update fixes compilation issues with 3.2.
