@@ -86,11 +86,11 @@ instance FromJSON NodeVersion where
 
 isAcceptedVersion :: NodeVersion -> IO Bool
 isAcceptedVersion v = do
-    let forkTime = fromJuste $ parseTimeMicros "2025-11-07T04:00:00"
+    let forkTime = fromJuste $ parseTimeMicros "2026-12-28T04:00:00"
     now <- getCurrentTimeIntegral
     return $! now < forkTime || v >= forkVersion
     where
-    forkVersion = NodeVersion [3, 0]
+    forkVersion = NodeVersion [3, 3]
 {-# INLINE isAcceptedVersion #-}
 
 -- -------------------------------------------------------------------------- --

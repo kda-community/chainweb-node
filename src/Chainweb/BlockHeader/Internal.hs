@@ -492,6 +492,9 @@ powTarget p@(ParentHeader ph) as bct = case effectiveWindow ph of
         -- Emergency DA, legacy
         | slowEpochGuard ver (_chainId ph) (_blockHeight ph) && slowEpoch p bct ->
             activeAdjust w
+        | (_blockHeight ph) == (BlockHeight 7527719) -> _blockTarget ph
+            -- ^-Special case after recovery fork, first adjustement bypassed
+            --   quick & dirty . TODO move to version in a more generic way.
         | isLastInEpoch ph -> activeAdjust w
         | otherwise -> _blockTarget ph
   where
