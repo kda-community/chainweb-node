@@ -471,9 +471,9 @@ startCutDb config logfun headerStore payloadStore cutHashesStore = mask_ $ do
                     if _versionCode v == _versionCode mainnet
                     then do
                         hackBlock <- RankedBlockHash 7527708 <$> decodeStrictOrThrow' "\"4gT5tEEpeQ7ck2Lmx3_QohdG_BqSvklcULlD024kRow\""
-                        chain2Db <- getWebBlockHeaderDb wbhdb (unsafeChainId 1)
-                        let chain2Block = hm ^?! ix (unsafeChainId 1)
-                        hackedFork <- ancestorOfEntry chain2Db (_rankedBlockHashHash hackBlock) chain2Block
+                        chain1Db <- getWebBlockHeaderDb wbhdb (unsafeChainId 1)
+                        let chain1Block = hm ^?! ix (unsafeChainId 1)
+                        hackedFork <- ancestorOfEntry chain1Db (_rankedBlockHashHash hackBlock) chain1Block
 
                         if hackedFork then return $ Just (7527707 - 1)
                         else return Nothing
