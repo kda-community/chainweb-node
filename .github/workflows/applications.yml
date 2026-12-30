@@ -662,7 +662,7 @@ jobs:
         # when adding more than one build, use a different package name or
         # different tags
         include:
-        - ghc: "9.10.3"
+        - ghc: "9.14.1"
           os: "ubuntu-22.04"
           use-freeze-file: "true"
     env:
